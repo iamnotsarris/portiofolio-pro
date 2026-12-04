@@ -454,6 +454,7 @@
 
       /* ── ABOUT ── */
       #about {
+        position: relative;
         padding: 8rem 4rem;
         max-width: 1200px;
         margin: 0 auto;
@@ -462,6 +463,29 @@
         gap: 6rem;
         align-items: center;
       }
+
+      /* Glow radial de fundo */
+      #about::before {
+        content: "";
+        position: absolute;
+        top: 30%;
+        right: -10%;
+        width: 520px;
+        height: 520px;
+        background: radial-gradient(
+          ellipse at center,
+          rgba(167, 139, 250, 0.08),
+          transparent 60%
+        );
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      #about > * {
+        position: relative;
+        z-index: 1;
+      }
+
       .about-label {
         font-size: 0.7rem;
         letter-spacing: 0.2em;
@@ -470,6 +494,7 @@
         margin-bottom: 1rem;
         display: block;
       }
+
       .about-title {
         font-family: var(--font-display);
         font-size: clamp(2rem, 4vw, 3.2rem);
@@ -477,134 +502,297 @@
         line-height: 1.1;
         margin-bottom: 1.5rem;
       }
+
       .about-title em {
         font-style: normal;
-        color: var(--accent2);
+        background: linear-gradient(90deg, var(--accent2), var(--accent));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        filter: drop-shadow(0 0 12px rgba(167, 139, 250, 0.35));
       }
+
       .about-text {
         color: var(--text2);
         line-height: 1.9;
         font-size: 0.9rem;
         margin-bottom: 1.2rem;
       }
+
+      /* Destaca keywords dentro do texto */
+      .about-text strong {
+        color: var(--text);
+        font-weight: 700;
+        position: relative;
+        padding-bottom: 1px;
+      }
+      .about-text strong::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 1px;
+        background: var(--accent);
+        opacity: 0.45;
+        transform-origin: left;
+        transition: transform 0.4s;
+      }
+      .about-text strong:hover::after {
+        transform: scaleX(1.1);
+      }
+      .about-text em {
+        font-style: normal;
+        color: var(--accent2);
+        font-weight: 700;
+      }
+
+      /* ── CARD COM BORDA CONIC ANIMADA ── */
       .about-right {
         position: relative;
       }
-      .about-card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        padding: 2rem;
+
+      .about-card-wrap {
         position: relative;
+        padding: 2px;
+        border-radius: 12px;
         overflow: hidden;
-        transition:
-          transform 0.3s,
-          box-shadow 0.3s;
+        isolation: isolate;
+        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
       }
-      .about-card::before {
+
+      .about-card-wrap:hover {
+        transform: translateY(-3px);
+      }
+
+      /* Borda conic rotativa */
+      .about-card-wrap::before {
         content: "";
         position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 2px;
+        inset: -50%;
+        background: conic-gradient(
+          from 0deg,
+          transparent 0%,
+          transparent 30%,
+          var(--accent) 42%,
+          var(--accent2) 50%,
+          var(--accent3) 58%,
+          transparent 72%,
+          transparent 100%
+        );
+        animation: spinConic 8s linear infinite;
+        z-index: 0;
+        will-change: transform;
+      }
+
+      @keyframes spinConic {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Sombra externa */
+      .about-card-wrap::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 12px;
+        box-shadow:
+          inset 0 0 0 1px rgba(255, 255, 255, 0.04),
+          0 30px 70px rgba(0, 0, 0, 0.5),
+          0 0 40px rgba(99, 195, 255, 0.08);
+        pointer-events: none;
+        z-index: 2;
+      }
+
+      .about-card {
+        position: relative;
+        background: linear-gradient(160deg, var(--surface) 0%, var(--bg2) 100%);
+        border-radius: 10px;
+        padding: 2rem;
+        z-index: 1;
+        overflow: hidden;
+      }
+
+      /* Corner brackets HUD */
+      .about-card::before,
+      .about-card::after {
+        content: "";
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        border: 1.5px solid var(--accent);
+        opacity: 0.55;
+        pointer-events: none;
+      }
+      .about-card::before {
+        top: 12px;
+        left: 12px;
+        border-right: none;
+        border-bottom: none;
+      }
+      .about-card::after {
+        bottom: 12px;
+        right: 12px;
+        border-left: none;
+        border-top: none;
+      }
+
+      /* Badge de status */
+      .about-card-status {
+        position: absolute;
+        top: 1.5rem;
+        right: 1.5rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        font-family: var(--font-mono);
+        font-size: 0.58rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent3);
+        padding: 0.35rem 0.7rem;
+        border: 1px solid rgba(52, 211, 153, 0.35);
+        background: rgba(52, 211, 153, 0.08);
+        border-radius: 50px;
+      }
+
+      .status-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent3);
+        box-shadow: 0 0 8px var(--accent3);
+        animation: statusPulse 2s ease-in-out infinite;
+      }
+
+      @keyframes statusPulse {
+        0%,
+        100% {
+          opacity: 1;
+          box-shadow: 0 0 8px var(--accent3);
+        }
+        50% {
+          opacity: 0.5;
+          box-shadow: 0 0 16px var(--accent3);
+        }
+      }
+
+      /* Avatar com anel gradiente */
+      .about-avatar {
+        position: relative;
+        width: 92px;
+        height: 92px;
+        border-radius: 50%;
+        margin-bottom: 1.5rem;
+        padding: 3px;
         background: linear-gradient(
-          90deg,
+          135deg,
           var(--accent),
           var(--accent2),
           var(--accent3)
         );
+        box-shadow: 0 0 32px rgba(99, 195, 255, 0.25);
       }
-      .about-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-      }
-      .about-avatar {
-        width: 80px;
-        height: 80px;
-        border-radius: 50%;
-        background: linear-gradient(135deg, var(--accent), var(--accent2));
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-family: var(--font-display);
-        font-size: 1.8rem;
-        font-weight: 800;
-        color: var(--bg);
-        margin-bottom: 1.5rem;
 
-        img {
-          width: 100px;
-          height: 100px;
-          border: #080b10;
-          border-radius: 50%;
-        }
+      .about-avatar img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        display: block;
+        border: 3px solid var(--bg2);
       }
+
+      /* Título do card */
       .about-card h3 {
         font-family: var(--font-display);
         font-size: 1.5rem;
         margin-bottom: 0.3rem;
+        margin-top: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
       }
-      .about-card p {
+      .about-card h3::after {
+        content: "↗";
+        font-size: 0.85em;
+        color: var(--accent);
+        opacity: 0.65;
+      }
+
+      .about-card > p {
         color: var(--text2);
         font-size: 0.85rem;
         margin-bottom: 1.5rem;
       }
-      .about-tags {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-      }
-      .tag {
-        font-size: 0.65rem;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        padding: 0.3rem 0.7rem;
-        border: 1px solid var(--border2);
-        color: var(--text2);
-        transition: all 0.2s;
-      }
-      .tag:hover {
-        border-color: var(--accent);
-        color: var(--accent);
-      }
-      .tag.blue {
-        border-color: rgba(99, 195, 255, 0.3);
-        color: var(--accent);
-      }
-      .tag.purple {
-        border-color: rgba(167, 139, 250, 0.3);
-        color: var(--accent2);
-      }
-      .tag.green {
-        border-color: rgba(52, 211, 153, 0.3);
-        color: var(--accent3);
-      }
-      .tag.orange {
-        border-color: rgba(249, 115, 22, 0.3);
-        color: var(--accent4);
-      }
 
-      /* FLOATING DECO */
-      .deco-float {
-        position: absolute;
+      /* Footer dentro do card */
+      .about-card-footer {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        margin-top: 1.5rem;
+        padding-top: 1.15rem;
+        border-top: 1px dashed var(--border);
         font-family: var(--font-mono);
         font-size: 0.65rem;
+        letter-spacing: 0.12em;
         color: var(--text3);
-        animation: floatY 6s ease-in-out infinite;
+        text-transform: uppercase;
       }
-      .deco-float:nth-child(2) {
-        animation-delay: -2s;
+      .about-card-footer svg {
+        width: 14px;
+        height: 14px;
+        color: var(--accent);
+        flex-shrink: 0;
       }
-      .deco-float:nth-child(3) {
-        animation-delay: -4s;
-      }
-      @keyframes floatY {
-        0%,
-        100% {
-          transform: translateY(0);
+
+      /* ── MOBILE: corta efeitos pesados ── */
+      @media (max-width: 900px) {
+        #about {
+          grid-template-columns: 1fr;
+          gap: 3rem;
+          padding: 5rem 1.5rem;
         }
-        50% {
-          transform: translateY(-12px);
+
+        /* Borda conic vira gradiente estático no mobile */
+        .about-card-wrap::before {
+          animation: none;
+          background: linear-gradient(
+            135deg,
+            var(--accent),
+            var(--accent2),
+            var(--accent3)
+          );
+          opacity: 0.7;
+        }
+
+        .about-card {
+          padding: 1.5rem;
+        }
+        .about-card-status {
+          font-size: 0.52rem;
+          padding: 0.3rem 0.55rem;
+          top: 1rem;
+          right: 1rem;
+        }
+        .about-card h3 {
+          font-size: 1.3rem;
+        }
+        .about-avatar {
+          width: 78px;
+          height: 78px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .about-card-wrap::before {
+          animation: none;
+          background: linear-gradient(135deg, var(--accent), var(--accent2));
+        }
+        .status-dot {
+          animation: none;
         }
       }
 
@@ -935,6 +1123,247 @@
         animation: none;
       }
 
+      #projects { position: relative; }
+#projects::before {
+  content: "";
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(700px, 90%);
+  height: 500px;
+  background: radial-gradient(ellipse at center, rgba(99, 195, 255, 0.07), transparent 65%);
+  pointer-events: none;
+  z-index: 0;
+}
+.projects-grid { position: relative; z-index: 1; }
+
+/* ── LEGENDA ── */
+.projects-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 2rem;
+  margin-top: 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text2);
+}
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.legend-dot.startup {
+  background: #fbbf24;
+  box-shadow: 0 0 10px #fbbf24, 0 0 20px rgba(251, 191, 36, 0.4);
+}
+.legend-dot.personal {
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+/* ── CORNER BRACKETS (HUD) ── */
+.project-card::before,
+.project-card::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  z-index: 9;
+  pointer-events: none;
+  border: 1.5px solid transparent;
+  transition: border-color 0.35s ease;
+}
+.project-card::before {
+  top: 10px; left: 10px;
+  border-right: none; border-bottom: none;
+}
+.project-card::after {
+  bottom: 10px; right: 10px;
+  border-left: none; border-top: none;
+}
+.project-card:hover::before,
+.project-card:hover::after {
+  border-color: var(--accent);
+}
+.project-card.startup:hover::before,
+.project-card.startup:hover::after {
+  border-color: #fbbf24;
+}
+.project-card.featured::before,
+.project-card.featured::after {
+  width: 28px;
+  height: 28px;
+}
+
+/* ── SHINE SWEEP ── */
+.project-img::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.10) 50%, transparent 60%);
+  transform: translateX(-130%);
+  transition: transform 0.85s ease;
+  z-index: 4;
+  pointer-events: none;
+}
+.project-card:hover .project-img::before {
+  transform: translateX(130%);
+}
+
+/* ── STARTUP PREMIUM ── */
+.project-card.startup {
+  background: linear-gradient(180deg, var(--surface) 0%, rgba(251, 191, 36, 0.03) 100%);
+  border-color: rgba(251, 191, 36, 0.18);
+}
+.project-card.startup:hover {
+  border-color: rgba(251, 191, 36, 0.5);
+  box-shadow:
+    0 30px 70px rgba(0, 0, 0, 0.6),
+    0 0 40px rgba(251, 191, 36, 0.15);
+}
+.project-card.startup .project-img::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #fbbf24 50%, transparent);
+  z-index: 6;
+  opacity: 0.85;
+}
+.project-card.startup .project-body { position: relative; }
+.project-card.startup .project-body::after {
+  content: "";
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.5), transparent);
+  opacity: 0.5;
+  transition: opacity 0.3s;
+}
+.project-card.startup:hover .project-body::after { opacity: 1; }
+
+/* ── STARTUP BADGE ── */
+.startup-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 7;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fbbf24;
+  background: rgba(8, 11, 16, 0.92);
+  backdrop-filter: blur(10px);
+  padding: 0.38rem 0.7rem;
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  border-radius: 4px;
+  box-shadow: 0 0 20px rgba(251, 191, 36, 0.22);
+  pointer-events: none;
+}
+.startup-badge svg {
+  width: 11px;
+  height: 11px;
+  filter: drop-shadow(0 0 4px rgba(251, 191, 36, 0.7));
+}
+.startup-badge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  box-shadow: 0 0 24px rgba(251, 191, 36, 0.55);
+  opacity: 0;
+  animation: badgeGlow 3s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes badgeGlow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+/* ── MOBILE: corta efeitos pesados ── */
+@media (max-width: 900px) {
+  .project-card:hover { transform: translateY(-4px); }
+  .project-card::before,
+  .project-card::after { display: none; }
+  .project-img::before { display: none; }
+  .startup-badge::after { animation: none; opacity: 0.6; }
+  .project-card.featured:hover { transform: translateY(-4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-img::before,
+  .startup-badge::after { display: none; }
+}
+
+    .project-card.startup {
+      border-color: rgba(251, 191, 36, 0.18);
+    }
+
+    .project-card.startup:hover {
+      border-color: rgba(251, 191, 36, 0.5);
+      box-shadow: 
+        0 30px 70px rgba(0, 0, 0, 0.6),
+        0 0 40px rgba(251, 191, 36, 0.12);
+    }
+
+    /* linha dourada no topo da imagem */
+    .project-card.startup .project-img::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #fbbf24 50%, transparent);
+      z-index: 6;
+      opacity: 0.85;
+    }
+
+    /* badge flutuante */
+    .startup-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 7;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #fbbf24;
+      background: rgba(8, 11, 16, 0.92);
+      backdrop-filter: blur(10px);
+      padding: 0.38rem 0.7rem;
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      border-radius: 4px;
+      box-shadow: 0 0 20px rgba(251, 191, 36, 0.22);
+      pointer-events: none;
+    }
+
+    .startup-badge svg {
+      width: 11px;
+      height: 11px;
+      filter: drop-shadow(0 0 4px rgba(251, 191, 36, 0.7));
+    }
+
       /* FEATURED PROJECT */
       .project-card.featured {
         grid-column: 1 / -1;
@@ -1091,69 +1520,263 @@
 
       /* ── EXPERIENCE ── */
       #experience {
+        position: relative;
         padding: 8rem 4rem;
         background: var(--bg2);
         border-top: 1px solid var(--border);
+        overflow: hidden;
       }
+
+      #experience::before {
+        content: "";
+        position: absolute;
+        top: -10%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(700px, 90%);
+        height: 600px;
+        background: radial-gradient(ellipse at center, rgba(167, 139, 250, 0.06), transparent 65%);
+        pointer-events: none;
+      }
+
       .exp-container {
+        --offset: 3rem;
         max-width: 900px;
-        margin: 3rem auto 0;
+        margin: 3.5rem auto 0;
+        padding-left: var(--offset);
         position: relative;
+        z-index: 1;
       }
+
+      /* ── LINHA VERTICAL ── */
       .exp-line {
         position: absolute;
         left: 0;
         top: 0;
         bottom: 0;
-        width: 1px;
-        background: linear-gradient(var(--accent), var(--accent2), transparent);
+        width: 2px;
+        background: linear-gradient(
+          180deg,
+          var(--accent),
+          var(--accent2) 45%,
+          var(--accent3) 75%,
+          transparent
+        );
+        box-shadow: 0 0 16px rgba(99, 195, 255, 0.25);
       }
+
+      /* Pontinho viajante (desligado no mobile) */
+      .exp-line::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        margin-left: -3px;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow:
+          0 0 12px var(--accent),
+          0 0 24px rgba(99, 195, 255, 0.4);
+        animation: travelLine 9s linear infinite;
+      }
+
+      @keyframes travelLine {
+        0%   { top: 0;   opacity: 0; }
+        5%   {           opacity: 1; }
+        95%  {           opacity: 1; }
+        100% { top: 100%; opacity: 0; }
+      }
+
+      /* ── CARD ── */
       .exp-item {
-        padding-left: 3rem;
-        margin-bottom: 3.5rem;
         position: relative;
+        margin-bottom: 2rem;
+        padding: 1.5rem 1.75rem;
+        background: linear-gradient(135deg, var(--surface) 0%, rgba(20, 28, 38, 0.7) 100%);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        transition:
+          transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+          border-color 0.3s,
+          box-shadow 0.4s,
+          background 0.4s;
         opacity: 0;
         transform: translateX(-20px);
-        transition:
-          opacity 0.6s,
-          transform 0.6s;
       }
+
       .exp-item.visible {
         opacity: 1;
         transform: translateX(0);
       }
-      .exp-dot {
-        position: absolute;
-        left: -5px;
-        top: 0.4rem;
-        width: 11px;
-        height: 11px;
-        border-radius: 50%;
-        border: 2px solid var(--accent);
-        background: var(--bg);
-        box-shadow: 0 0 12px rgba(99, 195, 255, 0.4);
+
+      .exp-item:hover {
+        transform: translateX(6px);
+        border-color: var(--border2);
+        background: linear-gradient(135deg, var(--surface2) 0%, rgba(26, 37, 53, 0.7) 100%);
+        box-shadow:
+          0 20px 50px rgba(0, 0, 0, 0.45),
+          0 0 30px rgba(99, 195, 255, 0.08),
+          inset 2px 0 0 var(--accent);
       }
+
+      /* ── DOT NA LINHA ── */
+      .exp-item .exp-dot {
+        position: absolute;
+        top: 1.75rem;
+        left: calc(-1 * var(--offset));
+        transform: translateX(-50%);
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--bg);
+        border: 2px solid var(--accent);
+        box-shadow: 0 0 12px rgba(99, 195, 255, 0.5);
+        z-index: 3;
+      }
+
+      /* Anel pulsante */
+      .exp-item .exp-dot::after {
+        content: "";
+        position: absolute;
+        inset: -6px;
+        border-radius: 50%;
+        border: 1px solid var(--accent);
+        opacity: 0;
+        animation: dotPulse 3s ease-out infinite;
+      }
+
+      @keyframes dotPulse {
+        0%   { transform: scale(0.7); opacity: 0.7; }
+        100% { transform: scale(2.4); opacity: 0; }
+      }
+
+      /* Conector dot → card */
+      .exp-item::before {
+        content: "";
+        position: absolute;
+        top: calc(1.75rem + 6px);
+        left: calc(-1 * var(--offset));
+        width: calc(var(--offset) - 1px);
+        height: 1px;
+        background: linear-gradient(90deg, var(--accent), transparent);
+        opacity: 0.55;
+        transform: translateY(-50%);
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      /* ── TYPE BADGE ── */
+      .exp-type {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        font-family: var(--font-mono);
+        font-size: 0.6rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        padding: 0.3rem 0.7rem;
+        border-radius: 3px;
+        margin-bottom: 0.9rem;
+        border: 1px solid;
+        line-height: 1;
+      }
+      .exp-type .type-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: currentColor;
+        box-shadow: 0 0 8px currentColor;
+        flex-shrink: 0;
+      }
+      .exp-type.formation {
+        color: var(--accent2);
+        border-color: rgba(167, 139, 250, 0.4);
+        background: rgba(167, 139, 250, 0.08);
+      }
+      .exp-type.startup {
+        color: #fbbf24;
+        border-color: rgba(251, 191, 36, 0.4);
+        background: rgba(251, 191, 36, 0.08);
+      }
+      .exp-type.research {
+        color: var(--accent3);
+        border-color: rgba(52, 211, 153, 0.4);
+        background: rgba(52, 211, 153, 0.08);
+      }
+      .exp-type.internship {
+        color: var(--accent);
+        border-color: rgba(99, 195, 255, 0.4);
+        background: rgba(99, 195, 255, 0.08);
+      }
+
+      /* ── DATA / TÍTULO / DESCRIÇÃO ── */
       .exp-date {
-        font-size: 0.7rem;
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
         color: var(--accent);
         letter-spacing: 0.1em;
-        margin-bottom: 0.4rem;
+        margin-bottom: 0.55rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .exp-date::before {
+        content: "";
+        width: 14px;
+        height: 1px;
+        background: currentColor;
+        opacity: 0.7;
       }
       .exp-role {
         font-family: var(--font-display);
-        font-size: 1.25rem;
+        font-size: 1.3rem;
         font-weight: 700;
-        margin-bottom: 0.2rem;
+        margin-bottom: 0.25rem;
+        line-height: 1.2;
       }
       .exp-company {
         font-size: 0.85rem;
         color: var(--text2);
-        margin-bottom: 0.8rem;
+        margin-bottom: 0.75rem;
+        font-style: italic;
       }
       .exp-desc {
         font-size: 0.82rem;
         color: var(--text2);
         line-height: 1.8;
+      }
+
+      /* ── MOBILE ── */
+      @media (max-width: 900px) {
+        #experience { padding: 5rem 1.5rem; }
+        .exp-container {
+          --offset: 1.75rem;
+          margin-top: 2rem;
+        }
+        .exp-line::after { display: none; }
+        .exp-item {
+          padding: 1.25rem;
+          margin-bottom: 1.5rem;
+        }
+        .exp-item:hover {
+          transform: translateX(0);
+          box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+        }
+        .exp-item .exp-dot {
+          top: 1.4rem;
+          width: 10px;
+          height: 10px;
+        }
+        .exp-item .exp-dot::after { inset: -4px; }
+        .exp-item::before { top: calc(1.4rem + 5px); }
+        .exp-role { font-size: 1.15rem; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .exp-line::after,
+        .exp-item .exp-dot::after { animation: none; display: none; }
       }
 
             /* ── EXTRAVAGANT ACHIEVEMENT CARD ── */
@@ -1823,55 +2446,71 @@
         <div class="about-left reveal">
           <span class="about-label">// 01. sobre mim</span>
           <h2 class="about-title">Código, <em>design</em><br />e hardware.</h2>
+
           <p class="about-text">
-            Sou Victor Sarrís, desenvolvedor fullstack apaixonado por construir
-            soluções que vão além do óbvio. Do backend robusto em Node.js ao
-            frontend em React, passando por apps mobile, modelagem 3D em Blender
-            e sistemas embarcados com IoT.
+            Sou <strong>Victor Sarrís</strong>, desenvolvedor fullstack apaixonado
+            por construir soluções que vão além do óbvio. Do backend robusto em
+            <strong>Node.js</strong> ao frontend em <strong>React</strong>, passando
+            por apps mobile, modelagem 3D em Blender e sistemas embarcados com IoT.
           </p>
+
           <p class="about-text">
             Acredito que a melhor tecnologia é aquela que conecta mundos — o
-            digital e o físico. Por isso exploro desde APIs até
+            <em>digital</em> e o <em>físico</em>. Por isso exploro desde APIs até
             microcontroladores, sempre buscando entregar algo que realmente faça
             sentido para quem usa.
           </p>
+
           <div class="about-tags" style="margin-top: 1.5rem">
-            <span class="tag blue">Fullstack</span>
-            <span class="tag purple">Mobile</span>
-            <span class="tag green">IoT</span>
-            <span class="tag orange">3D / Blender</span>
-            <span class="tag blue">Embarcados</span>
+            <span class="tag blue">Fullstack,</span>
+            <span class="tag purple">Mobile,</span>
+            <span class="tag green">IoT,</span>
+            <span class="tag orange">3D / Blender,</span>
+            <span class="tag blue">Embarcados.</span>
           </div>
         </div>
+
         <div class="about-right reveal">
-          <div class="about-card">
-            <div class="about-avatar">
-              <img src="img/eu.png" alt="" />
+          <div class="about-card-wrap">
+            <div class="about-card">
+              <span class="about-card-status">
+                <span class="status-dot"></span>
+                Disponível
+              </span>
+
+              <div class="about-avatar">
+                <img src="img/eu.png" alt="Victor Sarrís" />
+              </div>
+
+              <h3>Victor Sarrís</h3>
+              <p>Fullstack · Mobile · IoT · 3D</p>
+
+              <div class="about-tags">
+                <span class="tag blue">React</span>
+                <span class="tag blue">Node.js</span>
+                <span class="tag purple">Flutter</span>
+                <span class="tag green">Arduino</span>
+                <span class="tag orange">Blender</span>
+                <span class="tag blue">TypeScript</span>
+                <span class="tag green">MQTT</span>
+                <span class="tag purple">Python</span>
+              </div>
+
+              <div class="about-card-footer">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="16 18 22 12 16 6" />
+                  <polyline points="8 6 2 12 8 18" />
+                </svg>
+                <span>web · mobile · hardware</span>
+              </div>
             </div>
-            <h3>Victor Sarrís</h3>
-            <p>Fullstack · Mobile · IoT · 3D</p>
-            <div class="about-tags">
-              <span class="tag blue">React</span>
-              <span class="tag blue">Node.js</span>
-              <span class="tag purple">Flutter</span>
-              <span class="tag green">Arduino</span>
-              <span class="tag orange">Blender</span>
-              <span class="tag blue">TypeScript</span>
-              <span class="tag green">MQTT</span>
-              <span class="tag purple">Python</span>
-            </div>
-          </div>
-          <div
-            style="
-              margin-top: 1rem;
-              font-size: 0.72rem;
-              color: var(--text3);
-              font-family: var(--font-mono);
-            "
-          >
-            <span class="deco-float" style="left: 0"
-              >// web · mobile · hardware</span
-            >
           </div>
         </div>
       </section>
@@ -2171,7 +2810,18 @@
         <div class="section-header reveal">
           <span class="section-label">// 03. projetos</span>
           <h2 class="section-title">Coisas que<br />eu construí</h2>
+          <div class="projects-legend">
+            <span class="legend-item">
+              <span class="legend-dot startup"></span>
+              Startup · equipe
+            </span>
+            <span class="legend-item">
+              <span class="legend-dot personal"></span>
+              Projeto individual
+            </span>
+          </div>
         </div>
+
         <div class="projects-grid">
           <!-- FEATURED -->
           <div
@@ -2179,38 +2829,11 @@
             data-carousel='["img/projetos/Totem de Reconhecimento/totem-interface.jpg","img/projetos/Totem de Reconhecimento/Totem-Prototipo.jpeg"]'
           >
             <div class="project-img">
-              <div
-                class="project-img-bg"
-                style="background: linear-gradient(135deg, #0a1628, #1a2d4a)"
-              ></div>
+              <div class="project-img-bg" style="background: linear-gradient(135deg, #0a1628, #1a2d4a)"></div>
               <div class="carousel-track">
-                <img
-                  class="carousel-slide"
-                  src="img/projetos/Totem de Reconhecimento/totem-interface.jpg"
-                  alt="Totem — interface web do sistema"
-                />
-                <img
-                  class="carousel-slide"
-                  src="img/projetos/Totem de Reconhecimento/Totem-Prototipo.jpeg"
-                  alt="Totem — protótipo físico"
-                />
-                <div
-                  class="carousel-slide-bg"
-                  style="
-                    background: linear-gradient(135deg, #091520, #142840);
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                  "
-                >
-                  <span
-                    style="
-                      font-size: 3rem;
-                      filter: drop-shadow(0 0 20px rgba(99, 195, 255, 0.4));
-                    "
-                    >🔐</span
-                  >
-                </div>
+                <img class="carousel-slide" src="img/projetos/Totem de Reconhecimento/totem-interface.jpg" alt="Totem — interface web do sistema" />
+                <img class="carousel-slide" src="img/projetos/Totem de Reconhecimento/Totem-Prototipo.jpeg" alt="Totem — protótipo físico" />
+                <img class="carousel-slide" src="img/projetos/Totem de Reconhecimento/componentes.png" alt="Totem — protótipo físico" />
               </div>
               <div class="project-img-overlay"></div>
               <div class="carousel-dots">
@@ -2221,107 +2844,35 @@
               <span class="carousel-label">hover para navegar</span>
             </div>
             <div class="project-body">
-              <span class="project-type" style="color: var(--accent)"
-                >Hardware / IA • Destaque</span
-              >
+              <span class="project-type" style="color: var(--accent)">Hardware / IA • Destaque</span>
               <h3 class="project-title">Totem de Controle de Acesso</h3>
               <p class="project-desc">
-                Sistema de reconhecimento facial para controle de acesso físico,
-                desenvolvido como Trabalho de Conclusão de Curso (TCC). O
-                projeto utiliza o Single Board Computer (SBC) Labrador,
-                integrando visão computacional e IoT.
+                Sistema de reconhecimento facial para controle de acesso físico, desenvolvido como Trabalho de Conclusão de Curso (TCC). O projeto utiliza o Single Board Computer (SBC) Labrador, integrando visão computacional e IoT.
               </p>
               <div class="project-tech">
-                <span>SBC Labrador</span><span>IoT</span
-                ><span>Visão Computacional</span><span>C/C++</span
-                ><span>Python</span>
+                <span>SBC Labrador</span><span>IoT</span><span>Visão Computacional</span><span>C/C++</span><span>Python</span>
               </div>
               <div class="project-links">
-                <a
-                  href="https://face-recognition-totem.netlify.app/"
-                  class="project-link"
-                  target="_blank"
-                  rel="external"
-                >
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path
-                      d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
-                    />
-                    <polyline points="15 3 21 3 21 9" />
-                    <line x1="10" y1="14" x2="21" y2="3" />
-                  </svg>
+                <a href="https://face-recognition-totem.netlify.app/" class="project-link" target="_blank" rel="external">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                   Ver projeto
                 </a>
-                <a
-                  href="https://github.com/iamnotsarris/Totem-Reconhecimento-Facial"
-                  class="project-link gh"
-                  target="_blank"
-                  rel="external"
-                >
-                  <svg viewBox="0 0 24 24" fill="currentColor">
-                    <path
-                      d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2.9-.3 2-.4 3-.4s2.1.1 3 .4c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"
-                    />
-                  </svg>
+                <a href="https://github.com/iamnotsarris/Totem-Reconhecimento-Facial" class="project-link gh" target="_blank" rel="external">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2.9-.3 2-.4 3-.4s2.1.1 3 .4c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
                   GitHub
                 </a>
               </div>
             </div>
           </div>
 
+          <!-- AC-CONTROLLER -->
           <div class="project-card reveal">
             <div class="project-img">
-              <div
-                class="project-img-bg"
-                style="background: linear-gradient(135deg, #1a0a2e, #2d1a4a)"
-              ></div>
+              <div class="project-img-bg" style="background: linear-gradient(135deg, #1a0a2e, #2d1a4a)"></div>
               <div class="carousel-track">
-                <img
-                  class="carousel-slide"
-                  src="./img/projetos/ACCONTROLLER/AC-CONTROLLER.png"
-                  alt="AC-Controller"
-                />
-                <div
-                  class="carousel-slide-bg"
-                  style="
-                    background: linear-gradient(135deg, #200a3a, #351550);
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                  "
-                >
-                  <span
-                    style="
-                      font-size: 3rem;
-                      filter: drop-shadow(0 0 20px rgba(167, 139, 250, 0.5));
-                    "
-                    >❄️</span
-                  >
-                </div>
-                <div
-                  class="carousel-slide-bg"
-                  style="
-                    background: linear-gradient(135deg, #180830, #281040);
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                  "
-                >
-                  <span
-                    style="
-                      font-size: 3rem;
-                      filter: drop-shadow(0 0 20px rgba(167, 139, 250, 0.5));
-                    "
-                    >🔌</span
-                  >
-                </div>
+                <img class="carousel-slide" src="./img/projetos/ACCONTROLLER/AC-CONTROLLER.png" alt="AC-Controller" />
+                <div class="carousel-slide-bg" style="background: linear-gradient(135deg, #200a3a, #351550); display: flex; align-items: center; justify-content: center;"><span style="font-size: 3rem; filter: drop-shadow(0 0 20px rgba(167, 139, 250, 0.5));">❄️</span></div>
+                <div class="carousel-slide-bg" style="background: linear-gradient(135deg, #180830, #281040); display: flex; align-items: center; justify-content: center;"><span style="font-size: 3rem; filter: drop-shadow(0 0 20px rgba(167, 139, 250, 0.5));">🔌</span></div>
               </div>
               <div class="project-img-overlay"></div>
               <div class="carousel-dots">
@@ -2332,73 +2883,24 @@
               <span class="carousel-label">hover para navegar</span>
             </div>
             <div class="project-body">
-              <span class="project-type" style="color: var(--accent2)"
-                >Embarcado • IoT</span
-              >
+              <span class="project-type" style="color: var(--accent2)">Embarcado • IoT</span>
               <h3 class="project-title">AC-Controller</h3>
-              <p class="project-desc">
-                Sistema de controle inteligente de ar-condicionado desenvolvido
-                sob medida para o Instituto Afeto. Utiliza sistemas embarcados
-                para otimização de uso e monitoramento de temperatura.
-              </p>
-              <div class="project-tech">
-                <span>ESP32</span><span>C/C++</span><span>IoT</span
-                ><span>Sensores</span>
-              </div>
+              <p class="project-desc">Sistema de controle inteligente de ar-condicionado desenvolvido sob medida para o Instituto Afeto. Utiliza sistemas embarcados para otimização de uso e monitoramento de temperatura.</p>
+              <div class="project-tech"><span>ESP32</span><span>C/C++</span><span>IoT</span><span>Sensores</span></div>
               <div class="project-links">
-                <span class="project-status internal"
-                  >Projeto interno · Instituto Afeto</span
-                >
+                <span class="project-status internal">Projeto interno · Instituto Afeto</span>
               </div>
             </div>
           </div>
 
+          <!-- RESOURCEFLOW -->
           <div class="project-card reveal">
             <div class="project-img">
-              <div
-                class="project-img-bg"
-                style="background: linear-gradient(135deg, #0a2818, #1a4a2d)"
-              ></div>
+              <div class="project-img-bg" style="background: linear-gradient(135deg, #0a2818, #1a4a2d)"></div>
               <div class="carousel-track">
-                <img
-                  class="carousel-slide"
-                  src="./img/projetos/ResourceFlow/imagecopy.png"
-                  alt="ResourceFlow"
-                />
-                <div
-                  class="carousel-slide-bg"
-                  style="
-                    background: linear-gradient(135deg, #0d3020, #1a5535);
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                  "
-                >
-                  <span
-                    style="
-                      font-size: 3rem;
-                      filter: drop-shadow(0 0 20px rgba(52, 211, 153, 0.5));
-                    "
-                    >📅</span
-                  >
-                </div>
-                <div
-                  class="carousel-slide-bg"
-                  style="
-                    background: linear-gradient(135deg, #0a2818, #154025);
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                  "
-                >
-                  <span
-                    style="
-                      font-size: 3rem;
-                      filter: drop-shadow(0 0 20px rgba(52, 211, 153, 0.5));
-                    "
-                    >⚡</span
-                  >
-                </div>
+                <img class="carousel-slide" src="./img/projetos/ResourceFlow/home.png" alt="ResourceFlow" />
+                <img class="carousel-slide" src="./img/projetos/ResourceFlow/calendario.png" alt="ResourceFlow" />
+                <img class="carousel-slide" src="./img/projetos/ResourceFlow/agenda.png" alt="ResourceFlow" />
               </div>
               <div class="project-img-overlay"></div>
               <div class="carousel-dots">
@@ -2409,305 +2911,119 @@
               <span class="carousel-label">hover para navegar</span>
             </div>
             <div class="project-body">
-              <span class="project-type" style="color: var(--accent3)"
-                >Fullstack • Web</span
-              >
+              <span class="project-type" style="color: var(--accent3)">Fullstack • Web</span>
               <h3 class="project-title">ResourceFlow</h3>
-              <p class="project-desc">
-                Plataforma completa para agendamento e gestão de recursos. O
-                sistema facilita a organização de horários e a alocação de
-                ativos através de uma interface web intuitiva.
-              </p>
-              <div class="project-tech">
-                <span>React</span><span>Node.js</span><span>TypeScript</span
-                ><span>PostgreSQL</span>
-              </div>
+              <p class="project-desc">Plataforma completa para agendamento e gestão de recursos. O sistema facilita a organização de horários e a alocação de ativos através de uma interface web intuitiva.</p>
+              <div class="project-tech"><span>React</span><span>Node.js</span><span>TypeScript</span><span>PostgreSQL</span></div>
               <div class="project-links">
-                <a
-                  href="https://github.com/iamnotsarris/resourceflow-backend"
-                  class="project-link gh"
-                  target="_blank"
-                  rel="external"
-                >
-                  <svg viewBox="0 0 24 24" fill="currentColor">
-                    <path
-                      d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2.9-.3 2-.4 3-.4s2.1.1 3 .4c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"
-                    />
-                  </svg>
+                <a href="https://github.com/iamnotsarris/resourceflow-backend" class="project-link gh" target="_blank" rel="external">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2.9-.3 2-.4 3-.4s2.1.1 3 .4c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
                   GitHub
                 </a>
-                <a
-                  href="https://resource-flow-scholar.vercel.app/"
-                  class="project-link"
-                  target="_blank"
-                  rel="external"
-                >
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path
-                      d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
-                    />
-                    <polyline points="15 3 21 3 21 9" />
-                    <line x1="10" y1="14" x2="21" y2="3" />
-                  </svg>
+                <a href="https://resource-flow-scholar.vercel.app/" class="project-link" target="_blank" rel="external">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                   Acessar Site
                 </a>
               </div>
             </div>
           </div>
 
+          <!-- RETROLAB -->
           <div class="project-card reveal">
             <div class="project-img">
-              <div
-                class="project-img-bg"
-                style="background: linear-gradient(135deg, #2a1200, #4a2800)"
-              ></div>
+              <div class="project-img-bg" style="background: linear-gradient(135deg, #2a1200, #4a2800)"></div>
               <div class="carousel-track">
-                <img
-                  class="carousel-slide"
-                  src="./img/projetos/RetroLab/retrolab-home.jpg"
-                  alt="RetroLab — tela inicial cyberpunk"
-                />
-                <img
-                  class="carousel-slide"
-                  src="./img/projetos/RetroLab/retrolab-biblioteca.jpg"
-                  alt="RetroLab — biblioteca de clássicos"
-                />
-                <img
-                  class="carousel-slide"
-                  src="./img/projetos/RetroLab/Game.png"
-                  alt="RetroLab — jogo em execução"
-                />
+                <img class="carousel-slide" src="./img/projetos/RetroLab/Lobby.png" alt="RetroLab — tela inicial cyberpunk" />
+                <img class="carousel-slide" src="./img/projetos/RetroLab/Catalogo.png" alt="RetroLab — biblioteca de clássicos" />
+                <img class="carousel-slide" src="./img/projetos/RetroLab/Game.png" alt="RetroLab — jogo em execução" />
               </div>
               <div class="project-img-overlay"></div>
-              <div class="carousel-dots">
-                <span class="carousel-dot active"></span>
-                <span class="carousel-dot"></span>
-                <span class="carousel-dot"></span>
-              </div>
+              <div class="carousel-dots"><span class="carousel-dot active"></span><span class="carousel-dot"></span><span class="carousel-dot"></span></div>
               <span class="carousel-label">hover para navegar</span>
             </div>
             <div class="project-body">
-              <span class="project-type" style="color: var(--accent4)"
-                >Web • Frontend</span
-              >
+              <span class="project-type" style="color: var(--accent4)">Web • Frontend</span>
               <h3 class="project-title">Retro Lab</h3>
-              <p class="project-desc">
-                Biblioteca web interativa dedicada a catalogar e disponibilizar
-                informações, unindo o design moderno ao universo dos jogos
-                clássicos e retro games.
-              </p>
-              <div class="project-tech">
-                <span>React</span><span>Node.js</span><span>Web Design</span>
-              </div>
+              <p class="project-desc">Biblioteca web interativa dedicada a catalogar e disponibilizar informações, unindo o design moderno ao universo dos jogos clássicos e retro games.</p>
+              <div class="project-tech"><span>React</span><span>Node.js</span><span>Web Design</span></div>
               <div class="project-links">
-                <a
-                  href="https://github.com/iamnotsarris/RetroLab"
-                  class="project-link gh"
-                  target="_blank"
-                  rel="external"
-                >
-                  <svg viewBox="0 0 24 24" fill="currentColor">
-                    <path
-                      d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2.9-.3 2-.4 3-.4s2.1.1 3 .4c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"
-                    />
-                  </svg>
+                <a href="https://github.com/iamnotsarris/RetroLab" class="project-link gh" target="_blank" rel="external">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2.9-.3 2-.4 3-.4s2.1.1 3 .4c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
                   GitHub
                 </a>
-                <a
-                  href="https://iamnotsarris.github.io/RetroLab/"
-                  class="project-link"
-                  target="_blank"
-                  rel="external"
-                >
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path
-                      d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
-                    />
-                    <polyline points="15 3 21 3 21 9" />
-                    <line x1="10" y1="14" x2="21" y2="3" />
-                  </svg>
+                <a href="https://iamnotsarris.github.io/RetroLab/" class="project-link" target="_blank" rel="external">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                   Ver demo
                 </a>
               </div>
             </div>
           </div>
 
-          <div class="project-card reveal">
+          <!-- THERAPY (STARTUP) -->
+          <div class="project-card startup reveal">
             <div class="project-img">
-              <div
-                class="project-img-bg"
-                style="background: linear-gradient(135deg, #0a1428, #142440)"
-              ></div>
+              <span class="startup-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
+                  <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
+                  <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/>
+                  <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>
+                </svg>
+                Startup · Equipe
+              </span>
+              <div class="project-img-bg" style="background: linear-gradient(135deg, #0a1428, #142440)"></div>
               <div class="carousel-track">
-                <img
-                  class="carousel-slide"
-                  src="./img/projetos/Therapy/therapy-especialistas.png"
-                  alt="Therapy — busca de especialistas"
-                />
-                <img
-                  class="carousel-slide"
-                  src="./img/projetos/Therapy/therapy-meet.png"
-                  alt="Therapy — teleconsulta por vídeo (Meet)"
-                />
-                <img
-                  class="carousel-slide"
-                  src="./img/projetos/Therapy/image.png"
-                  alt="Therapy — interface"
-                />
+                <img class="carousel-slide" src="./img/projetos/Therapy/leadingpage.png" alt="Therapy — busca de especialistas" />
+                <img class="carousel-slide" src="./img/projetos/Therapy/roleselection.png" alt="Therapy — teleconsulta por vídeo (Meet)" />
+                <img class="carousel-slide" src="./img/projetos/Therapy/historicoconsultas.png" alt="Therapy — interface" />
               </div>
               <div class="project-img-overlay"></div>
-              <div class="carousel-dots">
-                <span class="carousel-dot active"></span>
-                <span class="carousel-dot"></span>
-                <span class="carousel-dot"></span>
-              </div>
+              <div class="carousel-dots"><span class="carousel-dot active"></span><span class="carousel-dot"></span><span class="carousel-dot"></span></div>
               <span class="carousel-label">hover para navegar</span>
             </div>
             <div class="project-body">
-              <span class="project-type" style="color: var(--accent)"
-                >Fullstack • Saúde</span
-              >
+              <span class="project-type" style="color: var(--accent)">Fullstack • Saúde</span>
               <h3 class="project-title">Therapy</h3>
-              <p class="project-desc">
-                Plataforma web de atendimento psicológico remoto: busca de
-                especialistas com filtros, teleconsulta por vídeo (Meet),
-                mensagens e agenda. Construída com foco em acessibilidade e
-                usabilidade.
-              </p>
-              <div class="project-tech">
-                <span>Web App</span><span>Node.js</span><span>Teleconsulta</span
-                ><span>Acessibilidade</span>
-              </div>
+              <p class="project-desc">Plataforma web de atendimento psicológico remoto: busca de especialistas com filtros, teleconsulta por vídeo (Meet), mensagens e agenda. Construída com foco em acessibilidade e usabilidade.</p>
+              <div class="project-tech"><span>Web App</span><span>Node.js</span><span>Teleconsulta</span><span>Acessibilidade</span></div>
               <div class="project-links">
-                <a
-                  href="https://github.com/therapyup2024"
-                  class="project-link gh"
-                  target="_blank"
-                  rel="external"
-                >
-                  <svg viewBox="0 0 24 24" fill="currentColor">
-                    <path
-                      d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2.9-.3 2-.4 3-.4s2.1.1 3 .4c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"
-                    />
-                  </svg>
+                <a href="https://github.com/therapyup2024" class="project-link gh" target="_blank" rel="external">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2.9-.3 2-.4 3-.4s2.1.1 3 .4c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
                   GitHub
                 </a>
-                <a
-                  href="https://www.therapy-up.com.br/"
-                  class="project-link"
-                  target="_blank"
-                  rel="external"
-                >
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path
-                      d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
-                    />
-                    <polyline points="15 3 21 3 21 9" />
-                    <line x1="10" y1="14" x2="21" y2="3" />
-                  </svg>
+                <a href="https://www.therapy-up.com.br/" class="project-link" target="_blank" rel="external">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                   Acessar Site
                 </a>
               </div>
             </div>
           </div>
 
+          <!-- ZOIUDO -->
           <div class="project-card reveal">
             <div class="project-img">
-              <div
-                class="project-img-bg"
-                style="background: linear-gradient(135deg, #04140a, #0a2a16)"
-              ></div>
+              <div class="project-img-bg" style="background: linear-gradient(135deg, #04140a, #0a2a16)"></div>
               <div class="carousel-track">
-                <img
-                  class="carousel-slide"
-                  src="./img/projetos/Zoiudo/1.png"
-                  alt="Mapa epidemiológio de Floriano"
-                />
-                <img
-                  class="carousel-slide"
-                  src="./img/projetos/Zoiudo/2.png"
-                  alt="Mapa epidemiológio de Floriano"
-                />
-                <img
-                  class="carousel-slide"
-                  src="./img/projetos/Zoiudo/3.png"
-                  alt="Mapa epidemiológio de Floriano"
-                />
+                <img class="carousel-slide" src="./img/projetos/Zoiudo/1.png" alt="Zoiudo" />
+                <img class="carousel-slide" src="./img/projetos/Zoiudo/2.png" alt="Zoiudo" />
+                <img class="carousel-slide" src="./img/projetos/Zoiudo/3.png" alt="Zoiudo" />
               </div>
               <div class="project-img-overlay"></div>
-              <div class="carousel-dots">
-                <span class="carousel-dot active"></span>
-                <span class="carousel-dot"></span>
-              </div>
+              <div class="carousel-dots"><span class="carousel-dot active"></span><span class="carousel-dot"></span></div>
               <span class="carousel-label">hover para navegar</span>
             </div>
             <div class="project-body">
-              <span class="project-type" style="color: var(--accent3)"
-                >3D • Visão Computacional</span
-              >
+              <span class="project-type" style="color: var(--accent3)">3D • Visão Computacional</span>
               <h3 class="project-title">Zoiudo</h3>
-              <p class="project-desc">
-                Este projeto aplica técnicas de Deep Learning (Redes Neurais Convolucionais) para a detecção automática de falhas durante o processo de impressão 3D FDM. O foco principal é identificar o "efeito espaguete", permitindo que a impressão seja abortada antes que tempo e filamento significativos sejam desperdiçados.
-              </p>
-              <div class="project-tech">
-                <span>React + Vite</span><span>Django</span><span>PGAdmin</span
-                ><span>Desenvolvimento de Software</span>
-              </div>
+              <p class="project-desc">Este projeto aplica técnicas de Deep Learning (Redes Neurais Convolucionais) para a detecção automática de falhas durante o processo de impressão 3D FDM. O foco principal é identificar o "efeito espaguete", permitindo que a impressão seja abortada antes que tempo e filamento significativos sejam desperdiçados.</p>
+              <div class="project-tech"><span>React + Vite</span><span>Django</span><span>PGAdmin</span><span>Desenvolvimento de Software</span></div>
               <div class="project-links">
-                <a
-                  href="https://github.com/iamnotsarris/Deep-Learning-special-topics-computing"
-                  class="project-link gh"
-                  target="_blank"
-                  rel="external"
-                >
-                  <svg viewBox="0 0 24 24" fill="currentColor">
-                    <path
-                      d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2.9-.3 2-.4 3-.4s2.1.1 3 .4c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"
-                    />
-                  </svg>
+                <a href="https://github.com/iamnotsarris/Deep-Learning-special-topics-computing" class="project-link gh" target="_blank" rel="external">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2.9-.3 2-.4 3-.4s2.1.1 3 .4c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
                   GitHub
                 </a>
-                <a
-                  href="https://special-topics-computing.vercel.app/"
-                  class="project-link"
-                  target="_blank"
-                  rel="external"
-                >
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path
-                      d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
-                    />
-                    <polyline points="15 3 21 3 21 9" />
-                    <line x1="10" y1="14" x2="21" y2="3" />
-                  </svg>
+                <a href="https://special-topics-computing.vercel.app/" class="project-link" target="_blank" rel="external">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                   Acessar Site
                 </a>
               </div>
@@ -2717,202 +3033,114 @@
           <!-- MORTAL KODE -->
           <div class="project-card reveal">
             <div class="project-img">
-              <div
-                class="project-img-bg"
-                style="background: linear-gradient(135deg, #2a0a0a, #4a1717)"
-              ></div>
+              <div class="project-img-bg" style="background: linear-gradient(135deg, #2a0a0a, #4a1717)"></div>
               <div class="carousel-track">
-                <img
-                  class="carousel-slide"
-                  src="./img/projetos/Mortal-kode/mortal-kode-gameplay.png"
-                  alt="Mortal Kode — gameplay (Sarris vs Sabrina)"
-                />
-                <img
-                  class="carousel-slide"
-                  src="./img/projetos/Mortal-kode/mortal-kode-godot.png"
-                  alt="Mortal Kode — desenvolvimento na Godot Engine"
-                />
+                <img class="carousel-slide" src="./img/projetos/Mortal-kode/mortal-kode-gameplay.png" alt="Mortal Kode — gameplay" />
+                <img class="carousel-slide" src="./img/projetos/Mortal-kode/mortal-kode-godot.png" alt="Mortal Kode — desenvolvimento na Godot Engine" />
               </div>
               <div class="project-img-overlay"></div>
-              <div class="carousel-dots">
-                <span class="carousel-dot active"></span>
-                <span class="carousel-dot"></span>
-              </div>
+              <div class="carousel-dots"><span class="carousel-dot active"></span><span class="carousel-dot"></span></div>
               <span class="carousel-label">hover para navegar</span>
             </div>
             <div class="project-body">
-              <span class="project-type" style="color: var(--accent4)"
-                >Game • Godot Engine</span
-              >
+              <span class="project-type" style="color: var(--accent4)">Game • Godot Engine</span>
               <h3 class="project-title">Mortal Kode</h3>
-              <p class="project-desc">
-                Jogo de luta 2D inspirado em Mortal Kombat, feito na Godot
-                Engine (GDScript) junto com alunos de TADS. Cenário e
-                personagens ambientados no IFPI — Campus Floriano.
-              </p>
-              <div class="project-tech">
-                <span>Godot</span><span>GDScript</span><span>Pixel Art</span
-                ><span>Game Design</span>
-              </div>
-              <div class="project-links">
-                <span class="project-status">Em desenvolvimento</span>
-              </div>
+              <p class="project-desc">Jogo de luta 2D inspirado em Mortal Kombat, feito na Godot Engine (GDScript) junto com alunos de TADS. Cenário e personagens ambientados no IFPI — Campus Floriano.</p>
+              <div class="project-tech"><span>Godot</span><span>GDScript</span><span>Pixel Art</span><span>Game Design</span></div>
+              <div class="project-links"><span class="project-status">Em desenvolvimento</span></div>
             </div>
           </div>
 
           <!-- GAME CMD -->
           <div class="project-card reveal">
             <div class="project-img">
-              <div
-                class="project-img-bg"
-                style="background: linear-gradient(135deg, #04140a, #0a2a16)"
-              ></div>
+              <div class="project-img-bg" style="background: linear-gradient(135deg, #04140a, #0a2a16)"></div>
               <div class="carousel-track">
-                <img
-                  class="carousel-slide"
-                  src="./img/projetos/Game-cmd/game-cmd-jogo.png"
-                  alt="Game CMD — jogo rodando no prompt de comando"
-                />
-                <img
-                  class="carousel-slide"
-                  src="./img/projetos/Game-cmd/game-cmd-repo.png"
-                  alt="Game CMD — arquivos do projeto"
-                />
+                <img class="carousel-slide" src="./img/projetos/Game-cmd/game-cmd-jogo.png" alt="Game CMD — jogo rodando no prompt de comando" />
+                <img class="carousel-slide" src="./img/projetos/Game-cmd/game-cmd-repo.png" alt="Game CMD — arquivos do projeto" />
               </div>
               <div class="project-img-overlay"></div>
-              <div class="carousel-dots">
-                <span class="carousel-dot active"></span>
-                <span class="carousel-dot"></span>
-              </div>
+              <div class="carousel-dots"><span class="carousel-dot active"></span><span class="carousel-dot"></span></div>
               <span class="carousel-label">hover para navegar</span>
             </div>
             <div class="project-body">
-              <span class="project-type" style="color: var(--accent3)"
-                >Game • Terror / CMD</span
-              >
+              <span class="project-type" style="color: var(--accent3)">Game • Terror / CMD</span>
               <h3 class="project-title">Game CMD</h3>
-              <p class="project-desc">
-                Jogo de enigma e terror que roda inteiramente pelo Prompt de
-                Comando, interagindo de verdade com o Windows — clipboard,
-                arquivos e janelas — para criar imersão.
-              </p>
-              <div class="project-tech">
-                <span>Batchfile</span><span>CMD</span><span>PowerShell</span
-                ><span>Game Design</span>
-              </div>
+              <p class="project-desc">Jogo de enigma e terror que roda inteiramente pelo Prompt de Comando, interagindo de verdade com o Windows — clipboard, arquivos e janelas — para criar imersão.</p>
+              <div class="project-tech"><span>Batchfile</span><span>CMD</span><span>PowerShell</span><span>Game Design</span></div>
               <div class="project-links">
-                <a
-                  href="https://github.com/iamnotsarris/game-cmd"
-                  class="project-link gh"
-                  target="_blank"
-                  rel="external"
-                >
-                  <svg viewBox="0 0 24 24" fill="currentColor">
-                    <path
-                      d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2.9-.3 2-.4 3-.4s2.1.1 3 .4c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"
-                    />
-                  </svg>
+                <a href="https://github.com/iamnotsarris/game-cmd" class="project-link gh" target="_blank" rel="external">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2.9-.3 2-.4 3-.4s2.1.1 3 .4c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
                   GitHub
                 </a>
-                <a
-                  href="https://github.com/iamnotsarris/game-cmd/releases"
-                  class="project-link"
-                  target="_blank"
-                  rel="external"
-                >
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path
-                      d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
-                    />
-                    <polyline points="15 3 21 3 21 9" />
-                    <line x1="10" y1="14" x2="21" y2="3" />
-                  </svg>
+                <a href="https://github.com/iamnotsarris/game-cmd/releases" class="project-link" target="_blank" rel="external">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                   Acessar v1.0
                 </a>
               </div>
             </div>
           </div>
-          <!-- MAPA EPIDEMIOLÓGICO -->
+
+          <!-- SIGEP -->
           <div class="project-card reveal">
             <div class="project-img">
-              <div
-                class="project-img-bg"
-                style="background: linear-gradient(135deg, #04140a, #0a2a16)"
-              ></div>
+              <div class="project-img-bg" style="background: linear-gradient(135deg, #04140a, #0a2a16)"></div>
               <div class="carousel-track">
-                <img
-                  class="carousel-slide"
-                  src="./img/projetos/MapaEpidemiologico/1.png"
-                  alt="Mapa epidemiológio de Floriano"
-                />
-                <img
-                  class="carousel-slide"
-                  src="./img/projetos/MapaEpidemiologico/2.png"
-                  alt="Mapa epidemiológio de Floriano"
-                />
-                <img
-                  class="carousel-slide"
-                  src="./img/projetos/MapaEpidemiologico/3.png"
-                  alt="Mapa epidemiológio de Floriano"
-                />
-                <img
-                  class="carousel-slide"
-                  src="./img/projetos/MapaEpidemiologico/4.png"
-                  alt="Mapa epidemiológio de Floriano"
-                />
-                <img
-                  class="carousel-slide"
-                  src="./img/projetos/MapaEpidemiologico/5.png"
-                  alt="Mapa epidemiológio de Floriano"
-                />
+                <img class="carousel-slide" src="./img/projetos/Sigep/home.png" alt="SIGEP" />
+                <img class="carousel-slide" src="./img/projetos/Sigep/dashboard.png" alt="SIGEP" />
+                <img class="carousel-slide" src="./img/projetos/Sigep/map.png" alt="SIGEP" />
+                <img class="carousel-slide" src="./img/projetos/Sigep/coberturavacinal.png" alt="SIGEP" />
+                <img class="carousel-slide" src="./img/projetos/Sigep/canalcomunicacao.png" alt="SIGEP" />
+                <img class="carousel-slide" src="./img/projetos/Sigep/bot.png" alt="SIGEP" />
               </div>
               <div class="project-img-overlay"></div>
-              <div class="carousel-dots">
-                <span class="carousel-dot active"></span>
-                <span class="carousel-dot"></span>
-              </div>
+              <div class="carousel-dots"><span class="carousel-dot active"></span><span class="carousel-dot"></span></div>
               <span class="carousel-label">hover para navegar</span>
             </div>
             <div class="project-body">
-              <span class="project-type" style="color: var(--accent3)"
-                >Software destinado a prefeitura de Floriano</span
-              >
+              <span class="project-type" style="color: var(--accent3)">Software destinado a prefeitura de Floriano</span>
               <h3 class="project-title">SIGEP</h3>
-              <p class="project-desc">
-                Sistema Inteligente · Georreferencial Epidemiológico. Acompanhe a evolução de casos, dados gerais e as zonas de abrangência das UBSs em tempo real para tomada rápida de decisões.
-              </p>
-              <div class="project-tech">
-                <span>React + Vite</span><span>Django</span><span>PGAdmin</span
-                ><span>Desenvolvimento de Software</span>
-              </div>
+              <p class="project-desc">Sistema Inteligente · Georreferencial Epidemiológico. Acompanhe a evolução de casos, dados gerais e as zonas de abrangência das UBSs em tempo real para tomada rápida de decisões.</p>
+              <div class="project-tech"><span>React + Vite</span><span>Django</span><span>PGAdmin</span><span>Desenvolvimento de Software</span></div>
               <div class="project-links">
-                <a
-                  href="https://sigepflo.vercel.app/"
-                  class="project-link"
-                  target="_blank"
-                  rel="external"
-                >
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path
-                      d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
-                    />
-                    <polyline points="15 3 21 3 21 9" />
-                    <line x1="10" y1="14" x2="21" y2="3" />
-                  </svg>
+                <a href="https://sigepflo.vercel.app/" class="project-link" target="_blank" rel="external">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  Acessar Site
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- OVERFLOWS (STARTUP) -->
+          <div class="project-card startup reveal">
+            <div class="project-img">
+              <span class="startup-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
+                  <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
+                  <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/>
+                  <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>
+                </svg>
+                Startup · Equipe
+              </span>
+              <div class="project-img-bg" style="background: linear-gradient(135deg, #04140a, #0a2a16)"></div>
+              <div class="carousel-track">
+                <img class="carousel-slide" src="./img/projetos/OVERFLOWS/home.png" alt="OVERFLOWS" />
+                <img class="carousel-slide" src="./img/projetos/OVERFLOWS/lobby.png" alt="OVERFLOWS" />
+                <img class="carousel-slide" src="./img/projetos/OVERFLOWS/questoes.png" alt="OVERFLOWS" />
+              </div>
+              <div class="project-img-overlay"></div>
+              <div class="carousel-dots"><span class="carousel-dot active"></span><span class="carousel-dot"></span></div>
+              <span class="carousel-label">hover para navegar</span>
+            </div>
+            <div class="project-body">
+              <span class="project-type" style="color: var(--accent3)">Fullstack • Programação</span>
+              <h3 class="project-title">OVERFLOWS</h3>
+              <p class="project-desc">Plataforma focada na resolução de algoritmos e participação de eventos de programação. Construa seu portfólio enquanto compete com desenvolvedores de todo o mundo!</p>
+              <div class="project-tech"><span>React + Vite</span><span>Django</span><span>PGAdmin</span><span>Desenvolvimento de Software</span></div>
+              <div class="project-links">
+                <a href="https://www.overflows.com.br/" class="project-link" target="_blank" rel="external">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                   Acessar Site
                 </a>
               </div>
@@ -2930,64 +3158,77 @@
         <div class="exp-container">
           <div class="exp-line"></div>
 
+          <!-- TADS -->
           <div class="exp-item">
             <div class="exp-dot"></div>
+            <span class="exp-type formation"><span class="type-dot"></span>Formação</span>
             <div class="exp-date">2024 — 2026</div>
             <div class="exp-role">Cursando TADS</div>
             <div class="exp-company">
-              Cursando Análise e Desenvolvimento de Sistemas no IFPI Campus
-              Floriano
+              Análise e Desenvolvimento de Sistemas · IFPI Campus Floriano
             </div>
           </div>
 
+          <!-- THERAPY -->
           <div class="exp-item">
             <div class="exp-dot"></div>
-            <div class="exp-date">2025 - Até o momento</div>
+            <span class="exp-type startup"><span class="type-dot"></span>Startup · Sócio</span>
+            <div class="exp-date">2025 — Até o momento</div>
             <div class="exp-role">Therapy</div>
-            <div class="exp-company">Sócio</div>
+            <div class="exp-company">Desenvolvedor Full Stack e Sócio</div>
             <div class="exp-desc">
-              Estamos desenvolvendo o Therapy, uma plataforma de teleconsultas psicológicas. Nosso MVP (versão inicial) oferecerá atendimentos online agendados e plantão psicológico, permitindo que você experimente a praticidade e acolhimento da terapia digital.
+              Estamos desenvolvendo o Therapy, uma plataforma de teleconsultas
+              psicológicas. Nosso MVP (versão inicial) oferecerá atendimentos online
+              agendados e plantão psicológico, permitindo que você experimente a
+              praticidade e acolhimento da terapia digital.
             </div>
           </div>
+
+          <!-- RESIDÊNCIA -->
           <div class="exp-item">
             <div class="exp-dot"></div>
-            <div class="exp-date">2025 - 2026</div>
+            <span class="exp-type research"><span class="type-dot"></span>Pesquisa · IoT</span>
+            <div class="exp-date">2025 — 2026</div>
             <div class="exp-role">Residência em Sistemas Embarcados</div>
             <div class="exp-company">Estudos e Projetos Pessoais</div>
             <div class="exp-desc">
-              Primeiros projetos com IOT e Sistemas Embarcados. Bem como a
-              criação de projetos como Sistemas Inteligentes de Reconhecimento
-              Facial e Controle Inteligente de ar-condicionado. Além de outras
-              operações envolvendo ESP32, PiPico, SBC (Labrador) e outros
-              sensores.
+              Primeiros projetos com IoT e Sistemas Embarcados. Bem como a criação de
+              projetos como Sistemas Inteligentes de Reconhecimento Facial e Controle
+              Inteligente de ar-condicionado. Além de outras operações envolvendo
+              ESP32, PiPico, SBC (Labrador) e outros sensores.
             </div>
           </div>
 
+          <!-- SECRETARIA DE SAÚDE -->
           <div class="exp-item">
             <div class="exp-dot"></div>
-            <div class="exp-date">2026 - Até o momento</div>
+            <span class="exp-type internship"><span class="type-dot"></span>Estágio</span>
+            <div class="exp-date">2026 — Até o momento</div>
             <div class="exp-role">Secretaria de Saúde</div>
-            <div class="exp-company">Setor Epidemiológico.</div>
+            <div class="exp-company">Desenvolvedor Full Stack do Setor Epidemiológico</div>
             <div class="exp-desc">
-              Estágio remunerado que contempla a criação de um mapa
-              epidemiológio de Floriano destacando as principais endemias da
-              Cidade.
+              Estágio remunerado que contempla a criação de um mapa epidemiológico de
+              Floriano destacando as principais endemias da cidade.
             </div>
           </div>
+
+          <!-- OVERFLOWS -->
           <div class="exp-item">
             <div class="exp-dot"></div>
-            <div class="exp-date">2026 - Até o momento</div>
+            <span class="exp-type startup"><span class="type-dot"></span>Startup</span>
+            <div class="exp-date">2026 — Até o momento</div>
             <div class="exp-role">OverFlows</div>
-            <div class="exp-company">Plataforma de programação.</div>
+            <div class="exp-company">Desenvolvedor Full Stack</div>
             <div class="exp-desc">
-              Plataforma focada na resolução de algoritmos, participação de eventos de programação. Construa seu portfólio enquanto compete com desenvolvedores de todo o mundo!
+              Plataforma focada na resolução de algoritmos e participação de eventos
+              de programação. Construa seu portfólio enquanto compete com
+              desenvolvedores de todo o mundo!
             </div>
           </div>
         </div>
       </section>
 
       <!-- ── ACHIEVEMENTS ── -->
-            <!-- ── ACHIEVEMENTS ── -->
       <section id="achievements">
         <div class="section-header reveal">
           <span class="section-label">// 05. conquistas</span>
