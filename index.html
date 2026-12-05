@@ -909,8 +909,6 @@
         flex-direction: column;
         gap: 0.9rem;
       }
-      .skill-bar-item {
-      }
       .skill-bar-top {
         display: flex;
         justify-content: space-between;
@@ -933,6 +931,8 @@
       .skill-bar-fill.animated {
         width: var(--w);
       }
+
+      
 
       /* ── PROJECTS ── */
       #projects {
@@ -2039,6 +2039,339 @@
         }
         .achieve-tags { justify-content: center; }
         .achieve-bg-number { font-size: 15rem; right: -5%; bottom: 0; }
+      }
+
+      /* ── CURRICULO ── */
+      #curriculo {
+        position: relative;
+        padding: 8rem 4rem;
+        max-width: 1100px;
+        margin: 0 auto;
+        overflow: hidden;
+      }
+
+      #curriculo::before {
+        content: "";
+        position: absolute;
+        top: 10%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(700px, 90%);
+        height: 600px;
+        background: radial-gradient(
+          ellipse at center,
+          rgba(52, 211, 153, 0.06),
+          transparent 65%
+        );
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      #curriculo > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      /* ── META BAR NO HEADER ── */
+      .curriculo-meta {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.75rem 2rem;
+        margin-top: 1.5rem;
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--text2);
+      }
+      .curriculo-meta-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+      }
+      .curriculo-meta-item svg {
+        width: 14px;
+        height: 14px;
+        color: var(--accent);
+        flex-shrink: 0;
+      }
+      .curriculo-meta-item strong {
+        color: var(--text);
+        font-weight: 700;
+      }
+
+      /* ── SHOWCASE (espaço para o badge flutuante) ── */
+      .curriculo-showcase {
+        position: relative;
+        width: 100%;
+        padding-top: 2rem;
+        margin-top: 1rem;
+      }
+
+      /* ── BADGE FLUTUANTE ── */
+      .curriculo-badge {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 5;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-family: var(--font-mono);
+        font-size: 0.62rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent3);
+        background: var(--bg);
+        padding: 0.45rem 1rem;
+        border: 1px solid rgba(52, 211, 153, 0.4);
+        border-radius: 50px;
+        box-shadow: 0 0 24px rgba(52, 211, 153, 0.15);
+        white-space: nowrap;
+      }
+
+      /* ── FRAME COM BORDA CONIC (igual About) ── */
+      .curriculo-wrap {
+        position: relative;
+        width: 100%;
+        padding: 2px;
+        border-radius: 12px;
+        overflow: hidden;
+        isolation: isolate;
+      }
+
+      .curriculo-wrap::before {
+        content: "";
+        position: absolute;
+        inset: -50%;
+        background: conic-gradient(
+          from 0deg,
+          transparent 0%,
+          transparent 30%,
+          var(--accent) 42%,
+          var(--accent3) 50%,
+          var(--accent2) 58%,
+          transparent 72%,
+          transparent 100%
+        );
+        animation: spinConic 10s linear infinite;
+        z-index: 0;
+        will-change: transform;
+      }
+
+      .curriculo-frame {
+        position: relative;
+        width: 100%;
+        height: 0;
+        padding-top: 141.4286%;
+        border-radius: 10px;
+        overflow: hidden;
+        background: var(--surface);
+        z-index: 1;
+      }
+
+      .curriculo-frame iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: none;
+        display: block;
+      }
+
+      /* ── CORNER BRACKETS ── */
+      .curriculo-frame::before,
+      .curriculo-frame::after {
+        content: "";
+        position: absolute;
+        width: 24px;
+        height: 24px;
+        border: 2px solid var(--accent);
+        z-index: 5;
+        pointer-events: none;
+        opacity: 0.75;
+      }
+      .curriculo-frame::before {
+        top: 10px;
+        left: 10px;
+        border-right: none;
+        border-bottom: none;
+      }
+      .curriculo-frame::after {
+        bottom: 10px;
+        right: 10px;
+        border-left: none;
+        border-top: none;
+      }
+
+      /* ── ACTIONS BAR ── */
+      .curriculo-actions {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 2.5rem;
+      }
+
+      .curriculo-btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.7rem;
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--bg);
+        background: var(--accent);
+        padding: 0.95rem 1.8rem;
+        border-radius: 8px;
+        text-decoration: none;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s;
+        box-shadow: 0 0 20px rgba(99, 195, 255, 0.3);
+      }
+      .curriculo-btn-primary::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.4),
+          transparent
+        );
+        transition: left 0.5s;
+      }
+      .curriculo-btn-primary:hover::before {
+        left: 100%;
+      }
+      .curriculo-btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(99, 195, 255, 0.5);
+        background: #8ad2ff;
+      }
+      .curriculo-btn-primary svg {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+      }
+
+      .curriculo-btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.7rem;
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--text);
+        background: transparent;
+        padding: 0.95rem 1.8rem;
+        border: 1px solid var(--border2);
+        border-radius: 8px;
+        text-decoration: none;
+        transition: all 0.3s;
+      }
+      .curriculo-btn-secondary:hover {
+        color: var(--accent2);
+        border-color: var(--accent2);
+        background: rgba(167, 139, 250, 0.05);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 24px rgba(167, 139, 250, 0.2);
+      }
+      .curriculo-btn-secondary svg {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+      }
+
+      /* ── HINT ── */
+      .curriculo-hint {
+        text-align: center;
+        margin-top: 1.75rem;
+        font-size: 0.75rem;
+        color: var(--text3);
+        font-family: var(--font-mono);
+        letter-spacing: 0.08em;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+      }
+      .curriculo-hint svg {
+        width: 14px;
+        height: 14px;
+        color: var(--accent);
+        flex-shrink: 0;
+      }
+      .curriculo-hint svg:first-child {
+        animation: hintLeft 2s ease-in-out infinite;
+      }
+      .curriculo-hint svg:last-child {
+        animation: hintRight 2s ease-in-out infinite;
+      }
+      @keyframes hintLeft {
+        0%, 100% { transform: translateX(0); }
+        50% { transform: translateX(-4px); }
+      }
+      @keyframes hintRight {
+        0%, 100% { transform: translateX(0); }
+        50% { transform: translateX(4px); }
+      }
+
+      /* ── MOBILE ── */
+      @media (max-width: 900px) {
+        #curriculo {
+          padding: 5rem 1.5rem;
+        }
+        .curriculo-wrap::before {
+          animation: none;
+          background: linear-gradient(
+            135deg,
+            var(--accent),
+            var(--accent3),
+            var(--accent2)
+          );
+          opacity: 0.7;
+        }
+        .curriculo-badge {
+          font-size: 0.55rem;
+          padding: 0.38rem 0.8rem;
+        }
+        .curriculo-actions {
+          flex-direction: column;
+          align-items: center;
+        }
+        .curriculo-btn-primary,
+        .curriculo-btn-secondary {
+          width: 100%;
+          max-width: 320px;
+          justify-content: center;
+        }
+        .curriculo-hint {
+          font-size: 0.7rem;
+          gap: 0.5rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .curriculo-wrap::before {
+          animation: none;
+          background: linear-gradient(135deg, var(--accent), var(--accent3));
+        }
+        .curriculo-hint svg {
+          animation: none;
+        }
       }
 
       /* ── CONTACT ── */
@@ -3344,67 +3677,89 @@
       </section>
 
       <!-- ── CURRÍCULO ── -->
-      <section
-        id="curriculo"
-        style="padding: 8rem 4rem; max-width: 1000px; margin: 0 auto"
-      >
+      <section id="curriculo">
         <div class="section-header reveal">
           <span class="section-label">// 06. currículo</span>
           <h2 class="section-title">Meu Currículo</h2>
+          <div class="curriculo-meta">
+            <span class="curriculo-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+              </svg>
+              <span><strong>1</strong> página</span>
+            </span>
+            <span class="curriculo-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+              <span>Atualizado <strong>2026</strong></span>
+            </span>
+            <span class="curriculo-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+              <span>PDF · <strong>A4</strong></span>
+            </span>
+          </div>
         </div>
 
-        <div
-          class="reveal"
-          style="display: flex; flex-direction: column; align-items: center"
-        >
-          <!-- Código do Canva -->
-          <div
-            style="
-              position: relative;
-              width: 100%;
-              height: 0;
-              padding-top: 141.4286%;
-              padding-bottom: 0;
-              box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-              margin-top: 1.6em;
-              margin-bottom: 0.9em;
-              overflow: hidden;
-              border-radius: 8px;
-              border: 1px solid var(--border);
-              will-change: transform;
-            "
-          >
-            <iframe
-              loading="lazy"
-              style="
-                position: absolute;
-                width: 100%;
-                height: 100%;
-                top: 0;
-                left: 0;
-                border: none;
-                padding: 0;
-                margin: 0;
-              "
-              src="https://www.canva.com/design/DAHBysIV9os/1J-z_VC-VkmLPxNvfSA-Bw/view?embed"
-              allowfullscreen="allowfullscreen"
-              allow="fullscreen"
-            >
-            </iframe>
+        <div class="reveal curriculo-showcase">
+          <span class="curriculo-badge">
+            <span class="status-dot"></span>
+            Documento oficial
+          </span>
+          <div class="curriculo-wrap">
+            <div class="curriculo-frame">
+              <iframe
+                loading="lazy"
+                src="https://www.canva.com/design/DAHBysIV9os/1J-z_VC-VkmLPxNvfSA-Bw/view?embed"
+                allowfullscreen="allowfullscreen"
+                allow="fullscreen"
+              >
+              </iframe>
+            </div>
           </div>
-          <p>
-            Para mais informações, arraste a página do currículo para o lado
-          </p>
+        </div>
+
+        <div class="curriculo-actions reveal">
           <a
             href="https://www.canva.com/design/DAHBysIV9os/1J-z_VC-VkmLPxNvfSA-Bw/view?utm_content=DAHBysIV9os&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link"
             target="_blank"
             rel="noopener"
-            class="btn-outline"
-            style="margin-top: 2rem"
+            class="curriculo-btn-primary"
           >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+              <polyline points="15 3 21 3 21 9"/>
+              <line x1="10" y1="14" x2="21" y2="3"/>
+            </svg>
             Abrir em tela cheia
           </a>
+          <a
+            href="https://www.canva.com/design/DAHBysIV9os/edit"
+            target="_blank"
+            rel="noopener"
+            class="curriculo-btn-secondary"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9"/>
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+            </svg>
+            Ver no Canva
+          </a>
         </div>
+
+        <p class="curriculo-hint">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+          Arraste para os lados para navegar entre as páginas
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </p>
       </section>
 
       <!-- ── CONTACT ── -->
