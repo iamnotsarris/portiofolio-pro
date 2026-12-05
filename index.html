@@ -3348,22 +3348,52 @@
           font-size: 1.3rem;
         }
 
-        /* Desliga o giro pesado no celular, mantém o visual */
+        /* 👇 NOVA LÓGICA DE FLIP PARA O CELULAR 👇 */
         .about-card-flip {
-          transition: opacity 0.3s;
+          display: grid;
+          transition: none; /* Remove a animação 3D */
         }
+
         .about-card-flip.is-flipped {
-          transform: none;
+          transform: none !important; /* Impede o container de girar */
         }
+
+        .about-card-front,
         .about-card-back {
-          display: none;
+          grid-area: 1 / 1; /* Mantém os dois empilhados */
+          transform: none !important; /* Tira o rotateY(180deg) do cartão traseiro */
+          -webkit-backface-visibility: visible;
+          backface-visibility: visible;
+          transition:
+            opacity 0.4s ease,
+            visibility 0.4s ease;
         }
+
+        .about-card-front {
+          opacity: 1;
+          visibility: visible;
+          z-index: 2;
+        }
+
+        .about-card-back {
+          opacity: 0;
+          visibility: hidden;
+          z-index: 1;
+        }
+
+        /* Quando clicar em virar no celular */
         .about-card-flip.is-flipped .about-card-front {
-          display: none;
+          opacity: 0;
+          visibility: hidden;
+          z-index: 1;
         }
+
         .about-card-flip.is-flipped .about-card-back {
-          display: flex;
+          opacity: 1;
+          visibility: visible;
+          z-index: 2;
         }
+
         .flip-btn {
           transform: none !important;
         }
